@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROS2 Teleoperation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>ROS2 Robot Teleoperation</h1>
+      <p class="subtitle">Unitree Quadruped (Gazebo Simulation)</p>
+    </header>
+
+    <section class="status-panel card" aria-live="polite">
+      <div class="status-row">
+        <span class="label">Connection</span>
+        <span id="connectionStatus" class="status disconnected">Disconnected</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Current Command</span>
+        <span id="currentCommand" class="command">STOP</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Publishing Rate</span>
+        <span class="value">10 Hz</span>
+      </div>
+      <div class="hint">
+        Keyboard: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys
+      </div>
+    </section>
+
+    <section class="controls card" aria-label="Teleoperation controls">
+      <div class="control-grid">
+        <button id="btnForward" class="control-btn primary" data-command="forward" aria-label="Move forward">Forward</button>
+        <button id="btnLeft" class="control-btn" data-command="left" aria-label="Turn left">Left</button>
+        <button id="btnStop" class="control-btn stop" data-command="stop" aria-label="Stop robot">Stop</button>
+        <button id="btnRight" class="control-btn" data-command="right" aria-label="Turn right">Right</button>
+        <button id="btnBackward" class="control-btn primary" data-command="backward" aria-label="Move backward">Backward</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
